@@ -1,0 +1,33 @@
+{
+  "name": "@groundview/app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Appkium Inspector Web - Accessibility-first web locator generator",
+  "author": "Appkium",
+  "main": "./dist-bundle/main.js",
+  "scripts": {
+    "dev": "tsc --project tsconfig.json && cross-env NODE_ENV=development electron .",
+    "electron:dev": "node scripts/dev.js",
+    "build": "tsc --project tsconfig.json && node scripts/bundle.js",
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "start": "electron .",
+    "prepare-webkit": "node scripts/download-webkit.js",
+    "dist": "electron-builder --config electron-builder.config.js",
+    "dist:win": "electron-builder --win --config electron-builder.config.js",
+    "dist:mac": "electron-builder --mac --config electron-builder.config.js",
+    "dist:linux": "electron-builder --linux --config electron-builder.config.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "playwright-core": "1.61.1"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^2.5.0",
+    "@groundview/capture": "*",
+    "@groundview/core": "*",
+    "cross-env": "^10.1.0",
+    "electron": "43.0.0",
+    "electron-builder": "26.0.12",
+    "typescript": "*"
+  }
+}

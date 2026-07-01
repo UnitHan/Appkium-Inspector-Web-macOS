@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- JIT 컴파일 허용 — WebKit/Safari 엔진(Playwright) 필수 -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+
+  <!-- JIT 없이 서명되지 않은 실행 가능 메모리 허용 (WebKit 일부 경로) -->
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+
+  <!-- Playwright가 내부적으로 로드하는 WebKit 바이너리 허용 -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+
+  <!-- 네트워크 클라이언트 접근 (URL 캡처, Gemini API) -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+
+  <!-- 파일 시스템 접근 (스크린샷 저장, 내보내기) -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+</dict>
+</plist>

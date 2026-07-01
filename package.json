@@ -1,0 +1,45 @@
+{
+  "name": "groundview-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Accessibility-first web locator generator",
+  "workspaces": [
+    "packages/core",
+    "packages/capture",
+    "app",
+    "renderer"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others \"npm run dev --workspace=renderer\" \"npm run electron:dev --workspace=app\"",
+    "electron:dev": "npm run electron:dev --workspace=app",
+    "build": "npm run build --workspace=packages/core && npm run build --workspace=packages/capture && npm run build --workspace=renderer && npm run build --workspace=app",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --check \"**/*.{ts,tsx,json,md}\"",
+    "format:fix": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepare-webkit": "npm run prepare-webkit --workspace=app",
+    "prepare-icons": "node scripts/prepare-icons.js",
+    "codesign-check": "bash scripts/codesign-check.sh",
+    "dist": "npm run build && npm run dist --workspace=app",
+    "dist:win": "npm run build && npm run dist:win --workspace=app",
+    "dist:mac": "npm run build && npm run dist:mac --workspace=app",
+    "dist:linux": "npm run build && npm run dist:linux --workspace=app"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "8.33.1",
+    "@typescript-eslint/parser": "8.33.1",
+    "@vitest/coverage-v8": "3.2.6",
+    "concurrently": "9.1.2",
+    "eslint": "9.28.0",
+    "eslint-plugin-import": "2.31.0",
+    "prettier": "3.5.3",
+    "sharp": "0.35.2",
+    "typescript": "5.8.3",
+    "vitest": "3.2.6",
+    "wait-on": "^9.0.10"
+  }
+}
